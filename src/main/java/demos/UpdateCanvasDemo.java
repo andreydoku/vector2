@@ -1,13 +1,11 @@
 package demos;
 
 import basic.Vector2;
-import canvas.DrawingMethods;
 import canvas.UpdateCanvas;
 
 import javax.swing.*;
 
 import java.awt.*;
-import java.util.ArrayList;
 
 import static basic.Vector2.*;
 
@@ -36,7 +34,7 @@ public class UpdateCanvasDemo extends UpdateCanvas {
 	public void draw() {
 		
 		super.draw();
-		DrawingMethods.drawCircle( this , position , 10 , Color.BLACK , Color.blue );
+		drawCircle( position , 10 , Color.BLACK , Color.blue );
 		
 	}
 	

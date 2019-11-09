@@ -1,7 +1,6 @@
 package demos;
 
 import basic.Vector2;
-import canvas.DrawingMethods;
 import canvas.InputCanvas;
 
 import javax.swing.*;
@@ -18,25 +17,20 @@ public class PointOnLineClosestToPointDemo extends InputCanvas {
 	
 	
 	
-	
-	public void draw( Graphics2D g )
-	{
+	@Override
+	public void draw() {
 		
 		g.setColor( Color.lightGray.brighter() );
 		g.fillRect( 0 , 0 , this.getPixelWidth() , this.getPixelHeight() );
 		
-		
-		DrawingMethods.drawLine( this , lineStart , lineEnd , Color.BLACK , 2 );
-		//DrawingMethods.drawCircle( g , this , lineStart , 5 , Color.black , Color.blue.brighter() );
-		//DrawingMethods.drawCircle( g , this , lineEnd , 5 , Color.black , Color.blue.brighter() );
-		
+		drawLine( lineStart , lineEnd , Color.BLACK , 2 );
 		
 		
 		
 		Vector2 mouseLocation = this.getMouseLocation();
 		if( mouseLocation != null )
 		{
-			DrawingMethods.drawCircle( this , mouseLocation , 5 , Color.black , Color.red.brighter() );
+			drawCircle( mouseLocation , 5 , Color.black , Color.red.brighter() );
 			//DrawingMethods.drawString( g , this , mouseLocation.x + "," + mouseLocation.y , mouseLocation );
 		}
 		
@@ -48,12 +42,12 @@ public class PointOnLineClosestToPointDemo extends InputCanvas {
 		else
 		{
 			closestPoint = Vector2.getClosestPointOnLine( mouseLocation , lineStart , lineEnd , true );
-			DrawingMethods.drawCircle( this , closestPoint , 5 , Color.black , Color.green.brighter() );
+			drawCircle( closestPoint , 5 , Color.black , Color.green.brighter() );
 			
 			float dash1[] = {3.0f};
 			BasicStroke dashed = new BasicStroke( 1.0f , BasicStroke.CAP_BUTT , BasicStroke.JOIN_MITER , 1.0f , dash1 , 0.0f );
 			g.setStroke( dashed );
-			DrawingMethods.drawLine( this , mouseLocation , closestPoint , Color.BLACK );
+			drawLine( mouseLocation , closestPoint , Color.BLACK );
 			
 		}
 		
@@ -72,25 +66,14 @@ public class PointOnLineClosestToPointDemo extends InputCanvas {
 		
 	}
 	
-	public void draggedMouse( Vector2 currentPoint , Vector2 pressedPoint )
-	{
-//		if( isPressed(2) )//middle mouse click&drag
-//		{
-//			Vector2 currentPixelPoint = getPixelPoint( currentPoint );
-//			movePointToPixel( pressedPoint , currentPixelPoint );
-//			this.repaint();
-//		}
-//		else if( isPressed(1) )//left mouse click&drag
-//		{
-//
-//		}
+	public void draggedMouse( Vector2 currentPoint , Vector2 pressedPoint ) {
 		
 		super.draggedMouse( currentPoint , pressedPoint );
 		this.redraw();
 		
 	}
-	public void movedMouseWheel( Vector2 p , int wheelRotation )
-	{
+	public void movedMouseWheel( Vector2 p , int wheelRotation ) {
+		
 		super.movedMouseWheel( p , wheelRotation );
 		this.redraw();
 		

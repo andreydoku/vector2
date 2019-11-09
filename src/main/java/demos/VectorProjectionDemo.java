@@ -1,7 +1,6 @@
 package demos;
 
 import basic.Vector2;
-import canvas.DrawingMethods;
 import canvas.InputCanvas;
 
 import javax.swing.*;
@@ -14,10 +13,8 @@ public class VectorProjectionDemo extends InputCanvas {
 	private Vector2 u;
 	private Vector2 v;
 	private Vector2 p;
-	
-	boolean changingU = false;
-	boolean changingV = false;
-	
+
+
 	public VectorProjectionDemo(){
 		
 		u = v( 150 , 150 );
@@ -32,9 +29,9 @@ public class VectorProjectionDemo extends InputCanvas {
 		g.setColor( new Color(43,43,43) );
 		g.fillRect( 0 , 0 , this.getPixelWidth() , this.getPixelHeight() );
 		
-		DrawingMethods.drawRectGrid( this , 100 , 100 , new Color(60,60,60) , new Font( "Arial" , Font.PLAIN , 9 ) );
+		drawRectGrid( 100 , 100 , new Color(60,60,60) , new Font( "Arial" , Font.PLAIN , 9 ) );
 		//DrawingMethods.drawPolarGrid( g , this , 100 , Color.gray , new Font( "Arial" , Font.PLAIN , 9 ) , PI_OVER_6 );
-		DrawingMethods.drawMouseCoordinates( this , new Color(60,60,60) );
+		drawMouseCoordinates( new Color(60,60,60) );
 		
 		drawU( g );
 		drawV( g );
@@ -51,25 +48,25 @@ public class VectorProjectionDemo extends InputCanvas {
 	public void drawU( Graphics2D g ){
 		
 		g.setStroke( new BasicStroke(2) );
-		DrawingMethods.drawLine( this , v(0,0) , u , U_COLOR );
+		drawLine( v(0,0) , u , U_COLOR );
 		
 	}
 	public void drawV( Graphics2D g ){
 		
 		g.setStroke( new BasicStroke(2) );
-		DrawingMethods.drawLine( this , v(0,0) , v , V_COLOR );
+		drawLine( v(0,0) , v , V_COLOR );
 		
 	}
 	public void drawP( Graphics2D g ){
 		
 		g.setStroke( new BasicStroke(4) );
-		DrawingMethods.drawLine( this , v(0,0) , p , U_PROJ_V_COLOR );
+		drawLine( v(0,0) , p , U_PROJ_V_COLOR );
 		
 	}
 	public void drawDash( Graphics2D g ){
 		
 		g.setStroke( new BasicStroke(1) );
-		DrawingMethods.drawLine( this , u , p , Color.black );
+		drawLine( u , p , Color.black );
 		
 	}
 	

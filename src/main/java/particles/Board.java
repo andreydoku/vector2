@@ -1,7 +1,6 @@
 package particles;
 
 import basic.Vector2;
-import canvas.DrawingMethods;
 import canvas.enclosed.RoundCanvas;
 
 import javax.swing.*;
@@ -66,9 +65,9 @@ public class Board extends RoundCanvas {
 	}
 	
 	@Override
-	public void drawStuff( Graphics2D g ) {
+	public void drawStuff() {
 		
-		DrawingMethods.drawPolarGrid( this , 100 , Vector2.PI_OVER_6 , new Color(60,60,60) , new Font( "Arial" , Font.PLAIN , 9 ) );
+		drawPolarGrid( 100 , Vector2.PI_OVER_6 , new Color(60,60,60) , new Font( "Arial" , Font.PLAIN , 9 ) );
 		
 		particles.forEach( particle -> drawParticle( g , particle ) );
 		
@@ -76,7 +75,7 @@ public class Board extends RoundCanvas {
 	public void drawParticle( Graphics2D g , ChargedParticle cp ){
 		
 		Color particleColor = cp.isPositive() ? POSITIVE_COLOR : NEGATIVE_COLOR;
-		DrawingMethods.drawCircle( this , cp.getPosition() , PARTICLE_RADIUS , Color.white , particleColor );
+		drawCircle( cp.getPosition() , PARTICLE_RADIUS , Color.white , particleColor );
 		
 	}
 	

@@ -2,8 +2,10 @@ package canvas;
 
 import basic.Vector2;
 
+import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
+import java.text.DecimalFormat;
 
 public class InputCanvas extends CoordinateCanvas {
 	
@@ -23,8 +25,7 @@ public class InputCanvas extends CoordinateCanvas {
 	public void draw(){
 		
 		super.draw();
-		DrawingMethods.drawMouseCoordinates( this , new Color(60,60,60) );
-		
+		drawMouseCoordinates( new Color(60,60,60) );
 		
 	}
 	
@@ -92,6 +93,27 @@ public class InputCanvas extends CoordinateCanvas {
 	//keyboard
 	public void pressedKey( String text ){}
 	public void releasedKey( String text ){}
+	
+	
+	
+	
+	public void drawMouseCoordinates( Color color ){
+		
+		Vector2 mouse = getMouseLocation();
+		if( mouse == null )
+		{
+			return;
+		}
+		
+		DecimalFormat f = new DecimalFormat( "#,##0" );
+		String xString = f.format(  Math.rint( mouse.x )  );
+		String yString = f.format(  Math.rint( mouse.y )  );
+		
+		String text = "(" + xString + "," + yString + ")";
+		Vector2 textPosition = mouse.add( 0,getDistance( 7 ) );
+		drawString( text , color , textPosition , SwingConstants.CENTER , SwingConstants.BOTTOM , 0 );
+		
+	}
 	
 	
 	

@@ -1,11 +1,13 @@
 package canvas;
 
 import basic.Vector2;
+import stringpainter.StringPainter;
 
+import javax.swing.*;
 import java.awt.*;
+import java.text.DecimalFormat;
 
-import static basic.Vector2.PI_OVER_6;
-import static basic.Vector2.v;
+import static basic.Vector2.*;
 
 
 public class CoordinateCanvas extends Canvas{
@@ -34,7 +36,7 @@ public class CoordinateCanvas extends Canvas{
 		g.setColor( new Color(43,43,43) );
 		g.fillRect( 0 , 0 , this.getPixelWidth() , this.getPixelHeight() );
 		
-		DrawingMethods.drawRectGrid( this , 100 , 100 , new Color(60,60,60) , new Font( "Arial" , Font.PLAIN , 9 ) );
+		drawRectGrid( 100 , 100 , new Color(60,60,60) , new Font( "Arial" , Font.PLAIN , 9 ) );
 		//DrawingMethods.drawPolarGrid( g , this , 100 , Color.gray , new Font( "Arial" , Font.PLAIN , 9 ) , PI_OVER_6 );
 		
 	}
@@ -200,6 +202,297 @@ public class CoordinateCanvas extends Canvas{
 		this.setCenter( centerX , centerY );
 		
 	}
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	public void drawLine( Vector2 p1 , Vector2 p2 , Color color ){
+		
+		Point pixel1 = getPixel( p1 );
+		Point pixel2 = getPixel( p2 );
+		
+		g.setColor( color );
+		g.drawLine( pixel1.x , pixel1.y , pixel2.x , pixel2.y );
+		
+	}
+	public void drawLine( Vector2 p1 , Vector2 p2 , Color color , int pixelThickness ){
+		
+		Point pixel1 = getPixel( p1 );
+		Point pixel2 = getPixel( p2 );
+		
+		Stroke oldStroke = g.getStroke();
+		Stroke newStroke = new BasicStroke( pixelThickness );
+		
+		g.setStroke( newStroke );
+		g.setColor( color );
+		g.drawLine( pixel1.x , pixel1.y , pixel2.x , pixel2.y );
+		
+		g.setStroke( oldStroke );
+		
+	}
+	
+	public void drawCircle( Vector2 center , float r , Color lineColor , Color fillColor ){
+		
+		// (x,y) = center of the circle
+		// lineColor and fillColor can be set to null to avoid drawing it
+		
+		
+		Point pixelC = getPixel( center );
+		int pixelR = getPixelDistance( r );
+		
+		
+		//Ellipse2D.Float oval = new Ellipse2D.Float( pixelC.x - pixelR , pixelC.y - pixelR , pixelR*2 , pixelR*2 );
+		
+		if( fillColor != null )
+		{
+			g.setColor( fillColor );
+			g.fillOval( pixelC.x - pixelR , pixelC.y - pixelR , pixelR*2 , pixelR*2 );
+		}
+		
+		if( lineColor != null )
+		{
+			g.setColor( lineColor );
+			g.drawOval( pixelC.x - pixelR , pixelC.y - pixelR , pixelR*2 , pixelR*2 );
+		}
+		
+		
+		
+		
+	}
+	public void drawGradientCircle( Vector2 center , float r , Color centerColor , Color outerColor ){
+		
+		// (x,y) = center of the circle
+		// lineColor and fillColor can be set to null to avoid drawing it
+		
+		Point pixelC = getPixel( center );
+		int pixelR = getPixelDistance( r );
+		
+		if( pixelR == 0 )
+		{
+			return;
+		}
+		
+		RadialGradientPaint rgp = new RadialGradientPaint( pixelC.x , pixelC.y , pixelR , new float[] { 0.0f, 1.0f },  new Color[] { centerColor , outerColor } );
+		
+		g.setPaint( rgp );
+		g.fillOval( pixelC.x - pixelR , pixelC.y - pixelR , pixelR*2 , pixelR*2 );
+		
+		
+	}
+	
+	
+	
+	
+	public void drawArc( Vector2 center , float r , float startAngle , float arcAngle , Color lineColor , int linePixelThickness , Color fillColor ){
+		
+		int pixelCenterX = getPixelX( center.x );
+		int pixelCenterY = getPixelY( center.y );
+		int pixelR = getPixelDistance( r );
+		
+		int pixelStartX = pixelCenterX - pixelR;
+		int pixelStartY = pixelCenterY - pixelR;
+		int pixelD = pixelR*2;
+		
+		
+		
+		if( fillColor != null )
+		{
+			g.setColor( fillColor );
+			g.fillArc( pixelStartX , pixelStartY , pixelD , pixelD , (int)Math.rint( Math.toDegrees( startAngle ) ) , (int)Math.rint( Math.toDegrees( arcAngle ) ) );
+		}
+		
+		if( lineColor != null )
+		{
+			Stroke oldStroke = g.getStroke();
+			Stroke newStroke = new BasicStroke( linePixelThickness );
+			
+			g.setStroke( newStroke );
+			g.setColor( lineColor );
+			g.drawArc( pixelStartX , pixelStartY , pixelD , pixelD , (int)Math.rint( Math.toDegrees( startAngle ) ) , (int)Math.rint( Math.toDegrees( arcAngle ) ) );
+			
+			g.setStroke( oldStroke );
+		}
+
+
+
+
+
+//		int pixelXStart = getPixelX( center.x - r );
+//		int pixelYStart = getPixelY( center.y + r );
+//		int pixelDiameter = getPixelDistance( r*2 );
+//
+//
+//
+//		if( fillColor != null )
+//		{
+//			g.setColor( fillColor );
+//			g.fillArc( pixelXStart , pixelYStart , pixelDiameter , pixelDiameter , (int)Math.rint( Math.toDegrees( startAngle ) ) , (int)Math.rint( Math.toDegrees( arcAngle ) ) );
+//		}
+//
+//		if( lineColor != null )
+//		{
+//			Stroke oldStroke = g.getStroke();
+//			Stroke newStroke = new BasicStroke( linePixelThickness );
+//
+//			g.setStroke( newStroke );
+//			g.setColor( lineColor );
+//			g.drawArc( pixelXStart , pixelYStart , pixelDiameter , pixelDiameter , (int)Math.rint( Math.toDegrees( startAngle ) ) , (int)Math.rint( Math.toDegrees( arcAngle ) ) );
+//
+//			g.setStroke( oldStroke );
+//		}
+
+
+
+
+
+//		Arc2D.Float arc = new Arc2D.Float( pixelX - pixelR , pixelY - pixelR , pixelR*2 , pixelR*2 , (float)Math.toDegrees( startAngle ) , (float)Math.toDegrees( arcAngle ) , Arc2D.OPEN );
+//		if( fillColor != null )
+//		{
+//			g.setColor( fillColor );
+//			g.fill( arc );
+//		}
+//		if( lineColor != null )
+//		{
+//			Stroke oldStroke = g.getStroke();
+//			Stroke newStroke = new BasicStroke( linePixelThickness );
+//
+//			g.setStroke( newStroke );
+//			g.setColor( lineColor );
+//			g.draw( arc );
+//
+//			g.setStroke( oldStroke );
+//		}
+		
+		
+		
+		
+		
+		
+	}
+	
+	
+	
+	
+	
+	
+	public void drawString( String text , Color textColor , Vector2 position , int horizAlign , int vertAlign , float rotation ){
+		
+		
+		Point pixel = getPixel( position );
+		StringPainter.paintString( g , text , textColor , pixel.x , pixel.y , horizAlign , vertAlign , rotation );
+		
+	}
+	
+	
+	public void drawRectGrid( float xInterval , float yInterval , Color gridColor , Font labelFont ){
+		
+		
+		float xMin = getMinX();
+		float xMax = getMaxX();
+		float xStart = xMin - (xMin % xInterval) ;
+		
+		for( float x = xStart; x < xMax; x+=xInterval )
+		{
+			drawVerticalGridline( x , gridColor , labelFont );
+		}
+		
+		
+		
+		float yMin = getMinY();
+		float yMax = getMaxY();
+		float yStart = yMin - (yMin % yInterval) ;
+		
+		for( float y = yStart; y < yMax; y+=yInterval )
+		{
+			drawHorizontalGridline( y , gridColor , labelFont );
+		}
+		
+		
+	}
+	private void drawVerticalGridline( float x , Color lineColor, Font labelFont ){
+		
+		float yMin = getMinY();
+		float yMax = getMaxY();
+		
+		Vector2 p1 = v( x , yMin );
+		Vector2 p2 = v( x , yMax );
+		drawLine( p1 , p2 , lineColor );
+		
+		
+		
+		String text = new DecimalFormat("#,##0").format(Math.rint(x));
+		
+		int pixelX = getPixelX( x ) + 2;
+		int pixelY = 2;
+		float rotation = (float) (Math.PI / 2);
+		
+		
+		g.setFont( labelFont );
+		StringPainter.paintString( g , text , lineColor , pixelX , pixelY , SwingConstants.LEFT , SwingConstants.BOTTOM , rotation );
+		
+		
+	}
+	private void drawHorizontalGridline( float y , Color lineColor, Font labelFont ){
+		
+		float xMin = getMinX();
+		float xMax = getMaxX();
+		
+		Vector2 p1 = v( xMin , y );
+		Vector2 p2 = v( xMax , y );
+		
+		drawLine( p1 , p2 , lineColor );
+		
+		
+		
+		String text = new DecimalFormat("#,##0").format(Math.rint(y));
+		
+		int pixelX = 2;
+		int pixelY = getPixelY( y ) - 2;
+		float rotation = 0;
+		
+		g.setFont( labelFont );
+		StringPainter.paintString( g , text , lineColor , pixelX , pixelY , SwingConstants.LEFT , SwingConstants.BOTTOM , rotation );
+		
+		
+	}
+	
+	public void drawPolarGrid( float rInterval , float angleInterval , Color gridColor , Font labelFont ){
+		
+		
+		for( float r=0; r<1000; r+=rInterval )
+		{
+			drawRadialGridline( r , gridColor , labelFont );
+		}
+		
+		for( float a=0; a<2*Math.PI; a+=angleInterval )
+		{
+			drawAngleGridline( a , gridColor , labelFont );
+		}
+		
+	}
+	private void drawRadialGridline( float r , Color lineColor , Font labelFont ){
+		
+		drawCircle( v(0,0) , r , lineColor , null );
+		
+		String text = new DecimalFormat("#,##0").format(Math.rint(r));;
+		g.setFont( labelFont );
+		drawString( text , lineColor , v(r,0) , SwingConstants.CENTER , SwingConstants.CENTER , 0 );
+		
+	}
+	private void drawAngleGridline( float angle , Color lineColor , Font labelFont ){
+		
+		drawLine( v(0,0) , fromPolar(1000,angle) , lineColor );
+		
+	}
+	
+	
 	
 	
 	

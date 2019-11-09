@@ -83,11 +83,14 @@ public class Canvas {
 		g.fillRect( 0 , 0 , this.getPixelWidth() , this.getPixelHeight() );
 	
 	}
-	
 	public void redraw(){
 		
 		panel.repaint();
 		
 	}
+	
+	
+	
+	
 	
 }

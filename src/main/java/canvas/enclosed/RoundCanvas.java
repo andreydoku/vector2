@@ -1,7 +1,6 @@
 package canvas.enclosed;
 
 import basic.Vector2;
-import canvas.DrawingMethods;
 import canvas.UpdateCanvas;
 import lombok.Getter;
 import stringpainter.StringPainter;
@@ -58,25 +57,21 @@ public abstract class RoundCanvas extends UpdateCanvas {
 	
 		//super.draw( g );
 		
-		drawInnerBackground( g );
-		drawStuff( g );
-		drawOuterBackground( g );
+		drawInnerBackground();
+		drawStuff();
+		drawOuterBackground();
 		
 		String timeString = getTimeString();
 		StringPainter.paintString( g , timeString , new Color(60,60,60) , 2 , 2 , SwingConstants.LEFT , SwingConstants.TOP , 0 );
 		
 	}
-	public abstract void drawStuff( Graphics2D g );
-	public void drawInnerBackground( Graphics2D g ){
-		
-//		Color color = new Color( 170,170,175 );
-//		Color brighter = new Color( 230,230,230 );
-//		DrawingMethods.drawGradientCircle( g , this , v(0,0) , r , brighter , color );
-		
-		DrawingMethods.drawCircle( this , v(0,0) , r , null , new Color(43,43,43) );
+	public abstract void drawStuff();
+	public void drawInnerBackground(){
+
+		drawCircle( v(0,0) , r , null , new Color(43,43,43) );
 	
 	}
-	public void drawOuterBackground( Graphics2D g ){
+	public void drawOuterBackground(){
 		
 		int pixelR = getPixelDistance( r );
 		
