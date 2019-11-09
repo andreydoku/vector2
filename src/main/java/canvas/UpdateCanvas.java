@@ -56,9 +56,10 @@ public abstract class UpdateCanvas extends InputCanvas{
 	}
 	public abstract void update( float deltaT );
 	
-	public void draw( Graphics2D g ) {
+	@Override
+	public void draw() {
 		
-		super.draw( g );
+		super.draw();
 		
 		String timeString = getTimeString();
 		StringPainter.paintString( g , timeString , new Color(60,60,60) , 2 , 2 , SwingConstants.LEFT , SwingConstants.TOP , 0 );

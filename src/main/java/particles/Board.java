@@ -68,7 +68,7 @@ public class Board extends RoundCanvas {
 	@Override
 	public void drawStuff( Graphics2D g ) {
 		
-		DrawingMethods.drawPolarGrid( g , this , 100 , Vector2.PI_OVER_6 , new Color(60,60,60) , new Font( "Arial" , Font.PLAIN , 9 ) );
+		DrawingMethods.drawPolarGrid( this , 100 , Vector2.PI_OVER_6 , new Color(60,60,60) , new Font( "Arial" , Font.PLAIN , 9 ) );
 		
 		particles.forEach( particle -> drawParticle( g , particle ) );
 		
@@ -76,7 +76,7 @@ public class Board extends RoundCanvas {
 	public void drawParticle( Graphics2D g , ChargedParticle cp ){
 		
 		Color particleColor = cp.isPositive() ? POSITIVE_COLOR : NEGATIVE_COLOR;
-		DrawingMethods.drawCircle( g , this , cp.getPosition() , PARTICLE_RADIUS , Color.white , particleColor );
+		DrawingMethods.drawCircle( this , cp.getPosition() , PARTICLE_RADIUS , Color.white , particleColor );
 		
 	}
 	

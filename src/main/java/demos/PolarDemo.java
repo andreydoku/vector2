@@ -18,15 +18,15 @@ public class PolarDemo extends InputCanvas {
 	
 	private Vector2 v;
 	
-	
-	public void draw( Graphics2D g ) {
+	@Override
+	public void draw() {
 		
 		
 		
 		g.setColor( new Color(40,40,40) );
 		g.fillRect( 0 , 0 , this.getPixelWidth() , this.getPixelHeight() );
 		
-		DrawingMethods.drawPolarGrid( g , this , 100 , PI_OVER_6 , new Color(45,45,45) , new Font( "Arial" , Font.PLAIN , 9 ) );
+		DrawingMethods.drawPolarGrid( this , 100 , PI_OVER_6 , new Color(45,45,45) , new Font( "Arial" , Font.PLAIN , 9 ) );
 		
 		if( v == null )
 		{
@@ -49,17 +49,17 @@ public class PolarDemo extends InputCanvas {
 		Vector2 textPosition = fromPolar( 45 , v.angle()/2 );
 		
 		g.setFont( new Font("Arial" , Font.BOLD , 9) );
-		DrawingMethods.drawString( g , this , text , Color.red , textPosition , SwingConstants.CENTER , SwingConstants.CENTER , 0 );
+		DrawingMethods.drawString( this , text , Color.red , textPosition , SwingConstants.CENTER , SwingConstants.CENTER , 0 );
 		
 	}
 	private void drawVectorLine( Graphics2D g ){
 		
-		DrawingMethods.drawLine( g , this , v(0,0) , v , Color.white , 3 );
+		DrawingMethods.drawLine( this , v(0,0) , v , Color.white , 3 );
 		
 	}
 	private void drawAngleArc( Graphics2D g ){
 		
-		DrawingMethods.drawArc( g , this , v(0,0) , 30 , 0 , v.angle() , Color.red , 3 , null );
+		DrawingMethods.drawArc( this , v(0,0) , 30 , 0 , v.angle() , Color.red , 3 , null );
 		
 	}
 	private void drawLengthText( Graphics2D g ){
@@ -80,7 +80,7 @@ public class PolarDemo extends InputCanvas {
 		//DrawingMethods.drawCircle( g , this , position , 2 , Color.black , null );
 		
 		
-		DrawingMethods.drawString( g , this , text , Color.white , position , SwingConstants.CENTER , SwingConstants.CENTER , rotation );
+		DrawingMethods.drawString( this , text , Color.white , position , SwingConstants.CENTER , SwingConstants.CENTER , rotation );
 		
 	}
 	

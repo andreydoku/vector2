@@ -53,7 +53,8 @@ public abstract class RoundCanvas extends UpdateCanvas {
 		
 	}
 	
-	public void draw( Graphics2D g ){
+	@Override
+	public void draw(){
 	
 		//super.draw( g );
 		
@@ -72,7 +73,7 @@ public abstract class RoundCanvas extends UpdateCanvas {
 //		Color brighter = new Color( 230,230,230 );
 //		DrawingMethods.drawGradientCircle( g , this , v(0,0) , r , brighter , color );
 		
-		DrawingMethods.drawCircle( g , this , v(0,0) , r , null , new Color(43,43,43) );
+		DrawingMethods.drawCircle( this , v(0,0) , r , null , new Color(43,43,43) );
 	
 	}
 	public void drawOuterBackground( Graphics2D g ){

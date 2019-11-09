@@ -19,10 +19,11 @@ public class InputCanvas extends CoordinateCanvas {
 		
 	}
 	
-	public void draw( Graphics2D g ){
+	@Override
+	public void draw(){
 		
-		super.draw( g );
-		DrawingMethods.drawMouseCoordinates( g , this , new Color(60,60,60) );
+		super.draw();
+		DrawingMethods.drawMouseCoordinates( this , new Color(60,60,60) );
 		
 		
 	}

@@ -26,7 +26,7 @@ public class PointOnLineClosestToPointDemo extends InputCanvas {
 		g.fillRect( 0 , 0 , this.getPixelWidth() , this.getPixelHeight() );
 		
 		
-		DrawingMethods.drawLine( g , this , lineStart , lineEnd , Color.BLACK , 2 );
+		DrawingMethods.drawLine( this , lineStart , lineEnd , Color.BLACK , 2 );
 		//DrawingMethods.drawCircle( g , this , lineStart , 5 , Color.black , Color.blue.brighter() );
 		//DrawingMethods.drawCircle( g , this , lineEnd , 5 , Color.black , Color.blue.brighter() );
 		
@@ -36,7 +36,7 @@ public class PointOnLineClosestToPointDemo extends InputCanvas {
 		Vector2 mouseLocation = this.getMouseLocation();
 		if( mouseLocation != null )
 		{
-			DrawingMethods.drawCircle( g , this , mouseLocation , 5 , Color.black , Color.red.brighter() );
+			DrawingMethods.drawCircle( this , mouseLocation , 5 , Color.black , Color.red.brighter() );
 			//DrawingMethods.drawString( g , this , mouseLocation.x + "," + mouseLocation.y , mouseLocation );
 		}
 		
@@ -48,12 +48,12 @@ public class PointOnLineClosestToPointDemo extends InputCanvas {
 		else
 		{
 			closestPoint = Vector2.getClosestPointOnLine( mouseLocation , lineStart , lineEnd , true );
-			DrawingMethods.drawCircle( g , this , closestPoint , 5 , Color.black , Color.green.brighter() );
+			DrawingMethods.drawCircle( this , closestPoint , 5 , Color.black , Color.green.brighter() );
 			
 			float dash1[] = {3.0f};
 			BasicStroke dashed = new BasicStroke( 1.0f , BasicStroke.CAP_BUTT , BasicStroke.JOIN_MITER , 1.0f , dash1 , 0.0f );
 			g.setStroke( dashed );
-			DrawingMethods.drawLine( g , this , mouseLocation , closestPoint , Color.BLACK );
+			DrawingMethods.drawLine( this , mouseLocation , closestPoint , Color.BLACK );
 			
 		}
 		

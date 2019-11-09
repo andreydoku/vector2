@@ -31,11 +31,12 @@ public class UpdateCanvasDemo extends UpdateCanvas {
 		position = position.add( velocity );
 		
 	}
-	
-	public void draw( Graphics2D g ) {
+
+	@Override
+	public void draw() {
 		
-		super.draw( g );
-		DrawingMethods.drawCircle( g , this , position , 10 , Color.BLACK , Color.blue );
+		super.draw();
+		DrawingMethods.drawCircle( this , position , 10 , Color.BLACK , Color.blue );
 		
 	}
 	

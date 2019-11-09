@@ -28,13 +28,13 @@ public class CoordinateCanvas extends Canvas{
 	
 	
 	
-	
-	public void draw( Graphics2D g ){
+	@Override
+	public void draw(){
 		
 		g.setColor( new Color(43,43,43) );
 		g.fillRect( 0 , 0 , this.getPixelWidth() , this.getPixelHeight() );
 		
-		DrawingMethods.drawRectGrid( g , this , 100 , 100 , new Color(60,60,60) , new Font( "Arial" , Font.PLAIN , 9 ) );
+		DrawingMethods.drawRectGrid( this , 100 , 100 , new Color(60,60,60) , new Font( "Arial" , Font.PLAIN , 9 ) );
 		//DrawingMethods.drawPolarGrid( g , this , 100 , Color.gray , new Font( "Arial" , Font.PLAIN , 9 ) , PI_OVER_6 );
 		
 	}

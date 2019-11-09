@@ -11,6 +11,7 @@ public class Canvas {
 	
 	
 	private JPanel panel;
+	protected Graphics2D g;
 	
 	public Canvas(){
 		
@@ -19,12 +20,12 @@ public class Canvas {
 			protected void paintComponent( Graphics gfx ) {
 				
 				super.paintComponent( gfx );
-				Graphics2D g = (Graphics2D) gfx;
+				g = (Graphics2D) gfx;
 				g.setRenderingHint( RenderingHints.KEY_ANTIALIASING , RenderingHints.VALUE_ANTIALIAS_ON );
 				g.setRenderingHint( RenderingHints.KEY_TEXT_ANTIALIASING , RenderingHints.VALUE_TEXT_ANTIALIAS_ON );
 				g.setRenderingHint( RenderingHints.KEY_COLOR_RENDERING , RenderingHints.VALUE_COLOR_RENDER_QUALITY );
 				
-				draw( g );
+				draw();
 				
 			}
 			
@@ -76,7 +77,7 @@ public class Canvas {
 	
 	
 	
-	public void draw( Graphics2D g ){
+	public void draw(){
 		
 		g.setColor( new Color(43,43,43) );
 		g.fillRect( 0 , 0 , this.getPixelWidth() , this.getPixelHeight() );
