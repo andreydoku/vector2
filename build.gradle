@@ -1,0 +1,23 @@
+plugins {
+    id 'java'
+}
+
+group 'andrey'
+version '1.0-SNAPSHOT'
+
+sourceCompatibility = 1.8
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    
+    testCompile group: 'junit', name: 'junit', version: '4.12'
+    
+    //Lombok
+    compileOnly         group: 'org.projectlombok', name: 'lombok', version: '1.18.10'
+    annotationProcessor group: 'org.projectlombok', name: 'lombok', version: '1.18.10'
+    
+    
+}
