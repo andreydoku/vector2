@@ -136,6 +136,39 @@ public class Vector2 {
 		
 	}
 	
+	public Vector2 setLength( float length ){
+		
+		float angle = this.angle();
+		return fromPolar( length , angle );
+		
+	}
+	public Vector2 setAngle( float angle ){
+		
+		float length = this.length();
+		return fromPolar( length , angle );
+		
+	}
+	
+	public Vector2 vectorTo( Vector2 p2 ){
+	
+		return p2.sub( this );
+	
+	}
+	public float distanceTo( Vector2 p2 ){
+	
+		return vectorTo( p2 ).length();
+	
+	}
+	public float angleTo( Vector2 p2 ){
+		
+		return vectorTo( p2 ).angle();
+		
+	}
+	public Vector2 midpoint( Vector2 p2 ){
+		
+		return vectorTo(p2).mul( 0.5f ).add( this );
+		
+	}
 	
 	
 	public float dot( Vector2 v ){
@@ -212,26 +245,54 @@ public class Vector2 {
 	
 	public static float toDegrees( float radians ){
 		
-		return wrapTo2Pi(radians) * 180/PI;
+		//return wrapTo2Pi(radians) * 180/PI;
+		return radians * 180/PI;
 		
 	}
 	public static float toRadians( float degrees ){
 		
-		return wrapTo2Pi( degrees * PI/180 );
+		return  degrees * PI/180 ;
 		
 	}
 	
 	public static String getDegreesString( float angle ){
 		
 		float degrees = toDegrees( angle );
+		char degreeSymbol = 176;
+		return new DecimalFormat( "0" ).format( degrees ) + degreeSymbol;
+		
+	}
+	public static String getDegreesString2( float angle ){
+		
+		float degrees = toDegrees( angle );
 		return new DecimalFormat( "0°" ).format( degrees );
 		
 	}
 	
-	
 	public static float dotProduct( Vector2 v1 , Vector2 v2 ){
 		
 		return ( v1.x * v2.x )   +  ( v1.y * v2.y );
+		
+	}
+	
+	public static Vector2 getVector( Vector2 p1 , Vector2 p2 ){
+		
+		return p2.sub( p1 );
+		
+	}
+	public static float getDistanceTo( Vector2 p1 , Vector2 p2 ){
+		
+		return getVector(p1,p2).length();
+		
+	}
+	public static float getAngleTo( Vector2 p1 , Vector2 p2 ){
+		
+		return getVector(p1,p2).angle();
+		
+	}
+	public static Vector2 midpoint( Vector2 p1 , Vector2 p2 ){
+		
+		return getVector(p1,p2).mul( 0.5f ).add( p1 );
 		
 	}
 	

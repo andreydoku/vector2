@@ -25,7 +25,7 @@ public class InputCanvasDemo {
 				redraw();
 			}
 			public void draggedMouse( Vector2 currentPoint , Vector2 pressedPoint ){
-				super.draggedMouse( currentPoint , pressedPoint) ;
+				super.draggedMouse( currentPoint , pressedPoint ) ;
 				redraw();
 			}
 			public void movedMouseWheel( Vector2 p , int wheelRotation ){
@@ -33,6 +33,14 @@ public class InputCanvasDemo {
 				redraw();
 			}
 			
+			public void pressedKey( String text ){
+				System.out.println( "pressed key: " + text );
+				redraw();
+			}
+			public void releasedKey( String text ){
+				System.out.println( "released key: " + text );
+				redraw();
+			}
 			
 		};
 		canvas.addToContainer( frame );

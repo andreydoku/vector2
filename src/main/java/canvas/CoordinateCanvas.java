@@ -5,7 +5,10 @@ import stringpainter.StringPainter;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.geom.Arc2D;
+import java.awt.geom.Path2D;
 import java.text.DecimalFormat;
+import java.util.List;
 
 import static basic.Vector2.*;
 
@@ -163,7 +166,7 @@ public class CoordinateCanvas extends Canvas{
 		return getPixelWidth()/zoom;
 		
 	}
-	public float getSpayY(){
+	public float getSpanY(){
 		
 		return getPixelHeight()/zoom;
 		
@@ -238,6 +241,19 @@ public class CoordinateCanvas extends Canvas{
 		
 	}
 	
+	public void drawLine( Vector2 p1 , float length , float direction , Color color ){
+		
+		Vector2 p2 = p1.addPolar( length , direction );
+		drawLine( p1 , p2 , color );
+		
+	}
+	public void drawLine( Vector2 p1 , float length , float direction , Color color , int pixelThickness  ){
+		
+		Vector2 p2 = p1.addPolar( length , direction );
+		drawLine( p1 , p2 , color , pixelThickness );
+		
+	}
+	
 	public void drawCircle( Vector2 center , float r , Color lineColor , Color fillColor ){
 		
 		// (x,y) = center of the circle
@@ -266,6 +282,50 @@ public class CoordinateCanvas extends Canvas{
 		
 		
 	}
+	public void drawCircle( Vector2 center , float r , Color lineColor , float lineThickness , Color fillColor ){
+		
+		// (x,y) = center of the circle
+		// lineColor and fillColor can be set to null to avoid drawing it
+		
+		Stroke oldStroke = g.getStroke();
+		
+		int pixelThickness = getPixelDistance( lineThickness );
+		Stroke newStroke = new BasicStroke( pixelThickness );
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		Point pixelC = getPixel( center );
+		int pixelR = getPixelDistance( r );
+		
+		
+		//Ellipse2D.Float oval = new Ellipse2D.Float( pixelC.x - pixelR , pixelC.y - pixelR , pixelR*2 , pixelR*2 );
+		
+		if( fillColor != null )
+		{
+			g.setColor( fillColor );
+			g.fillOval( pixelC.x - pixelR , pixelC.y - pixelR , pixelR*2 , pixelR*2 );
+		}
+		
+		if( lineColor != null )
+		{
+			g.setStroke( newStroke );
+			g.setColor( lineColor );
+			g.drawOval( pixelC.x - pixelR + pixelThickness/2 , pixelC.y - pixelR + pixelThickness/2 , pixelR*2 - pixelThickness , pixelR*2 - pixelThickness );
+		}
+		
+		
+		g.setStroke( oldStroke );
+		
+	}
+	
+	
+	
 	public void drawGradientCircle( Vector2 center , float r , Color centerColor , Color outerColor ){
 		
 		// (x,y) = center of the circle
@@ -287,7 +347,63 @@ public class CoordinateCanvas extends Canvas{
 		
 	}
 	
-	
+	public void drawPolygon( List<Vector2> vertices , Color lineColor , Color fillColor ){
+		
+		int vertexCount = vertices.size();
+		
+		int[] xPixelPoints = new int[ vertexCount ];
+		int[] yPixelPoints = new int[ vertexCount ];
+		
+		for( int i=0; i<vertexCount; i++ )
+		{
+			Vector2 vertex = vertices.get( i );
+			xPixelPoints[i] = getPixelX( vertex.x );
+			yPixelPoints[i] = getPixelY( vertex.y );
+		}
+		
+		
+		if( fillColor != null )
+		{
+			g.setColor( fillColor );
+			g.fillPolygon( xPixelPoints , yPixelPoints , vertexCount );
+		}
+		
+		if( lineColor != null )
+		{
+			g.setColor( lineColor );
+			g.drawPolygon( xPixelPoints , yPixelPoints , vertexCount );
+		}
+		
+		
+	}
+	public void drawPath( List<Vector2> vertices , Color lineColor ){
+		
+		g.setColor( lineColor );
+		
+		Path2D.Float path = new Path2D.Float();
+		for( int i=0; i<vertices.size(); i++ )
+		{
+			Vector2 p = vertices.get( i );
+			Point pixel = getPixel( p );
+			
+			if( i==0 )
+			{
+				path.moveTo( pixel.x , pixel.y );
+			}
+			else
+			{
+				path.lineTo( pixel.x , pixel.y );
+			}
+			
+		}
+		
+		g.draw( path );
+		
+		
+		
+		
+		
+	}
 	
 	
 	public void drawArc( Vector2 center , float r , float startAngle , float arcAngle , Color lineColor , int linePixelThickness , Color fillColor ){
@@ -302,73 +418,43 @@ public class CoordinateCanvas extends Canvas{
 		
 		
 		
+//		if( fillColor != null )
+//		{
+//			g.setColor( fillColor );
+//			g.fillArc( pixelStartX , pixelStartY , pixelD , pixelD , (int)Math.rint( Math.toDegrees( startAngle ) ) , (int)Math.rint( Math.toDegrees( arcAngle ) ) );
+//		}
+//
+//		if( lineColor != null )
+//		{
+//			Stroke oldStroke = g.getStroke();
+//			Stroke newStroke = new BasicStroke( linePixelThickness );
+//
+//			g.setStroke( newStroke );
+//			g.setColor( lineColor );
+//			g.drawArc( pixelStartX , pixelStartY , pixelD , pixelD , (int)Math.rint( Math.toDegrees( startAngle ) ) , (int)Math.rint( Math.toDegrees( arcAngle ) ) );
+//
+//			g.setStroke( oldStroke );
+//		}
+
+		
+
+		Arc2D.Float arc = new Arc2D.Float( pixelStartX , pixelStartY , pixelD , pixelD , (float)Math.toDegrees( startAngle ) , (float)Math.toDegrees( arcAngle ) , Arc2D.PIE );
 		if( fillColor != null )
 		{
 			g.setColor( fillColor );
-			g.fillArc( pixelStartX , pixelStartY , pixelD , pixelD , (int)Math.rint( Math.toDegrees( startAngle ) ) , (int)Math.rint( Math.toDegrees( arcAngle ) ) );
+			g.fill( arc );
 		}
-		
 		if( lineColor != null )
 		{
 			Stroke oldStroke = g.getStroke();
 			Stroke newStroke = new BasicStroke( linePixelThickness );
-			
+
 			g.setStroke( newStroke );
 			g.setColor( lineColor );
-			g.drawArc( pixelStartX , pixelStartY , pixelD , pixelD , (int)Math.rint( Math.toDegrees( startAngle ) ) , (int)Math.rint( Math.toDegrees( arcAngle ) ) );
-			
+			g.draw( arc );
+
 			g.setStroke( oldStroke );
 		}
-
-
-
-
-
-//		int pixelXStart = getPixelX( center.x - r );
-//		int pixelYStart = getPixelY( center.y + r );
-//		int pixelDiameter = getPixelDistance( r*2 );
-//
-//
-//
-//		if( fillColor != null )
-//		{
-//			g.setColor( fillColor );
-//			g.fillArc( pixelXStart , pixelYStart , pixelDiameter , pixelDiameter , (int)Math.rint( Math.toDegrees( startAngle ) ) , (int)Math.rint( Math.toDegrees( arcAngle ) ) );
-//		}
-//
-//		if( lineColor != null )
-//		{
-//			Stroke oldStroke = g.getStroke();
-//			Stroke newStroke = new BasicStroke( linePixelThickness );
-//
-//			g.setStroke( newStroke );
-//			g.setColor( lineColor );
-//			g.drawArc( pixelXStart , pixelYStart , pixelDiameter , pixelDiameter , (int)Math.rint( Math.toDegrees( startAngle ) ) , (int)Math.rint( Math.toDegrees( arcAngle ) ) );
-//
-//			g.setStroke( oldStroke );
-//		}
-
-
-
-
-
-//		Arc2D.Float arc = new Arc2D.Float( pixelX - pixelR , pixelY - pixelR , pixelR*2 , pixelR*2 , (float)Math.toDegrees( startAngle ) , (float)Math.toDegrees( arcAngle ) , Arc2D.OPEN );
-//		if( fillColor != null )
-//		{
-//			g.setColor( fillColor );
-//			g.fill( arc );
-//		}
-//		if( lineColor != null )
-//		{
-//			Stroke oldStroke = g.getStroke();
-//			Stroke newStroke = new BasicStroke( linePixelThickness );
-//
-//			g.setStroke( newStroke );
-//			g.setColor( lineColor );
-//			g.draw( arc );
-//
-//			g.setStroke( oldStroke );
-//		}
 		
 		
 		
@@ -377,7 +463,18 @@ public class CoordinateCanvas extends Canvas{
 		
 	}
 	
-	
+	public void drawSlicedCircle( Vector2 center , float r , float angle , int n , Color lineColor , Color fillColor , Color arcColor ){
+		
+		drawCircle( center , r , lineColor , fillColor );
+		
+		float arcInterval = 2* PI/n;
+		for( float arcAngle = 0; arcAngle < 2*PI; arcAngle += arcInterval )
+		{
+			drawArc( center , r , (angle + arcAngle-arcInterval/4) , arcInterval/2 , null , 0 , arcColor );
+		}
+		
+		
+	}
 	
 	
 	

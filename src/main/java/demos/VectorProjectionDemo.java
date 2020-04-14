@@ -78,12 +78,12 @@ public class VectorProjectionDemo extends InputCanvas {
 	}
 	public void draggedMouse( Vector2 currentPoint , Vector2 pressedPoint ) {
 		
-		if( isPressed(1) )
+		if( isMousePressed(1) )
 		{
 			u = currentPoint;
 			p = Vector2.vectorProjection( u , v );
 		}
-		else if( isPressed(3) )
+		else if( isMousePressed(3) )
 		{
 			v = currentPoint;
 			p = Vector2.vectorProjection( u , v );

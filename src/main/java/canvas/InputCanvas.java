@@ -6,8 +6,17 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
 import java.text.DecimalFormat;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Set;
+
+import static basic.Vector2.v;
 
 public class InputCanvas extends CoordinateCanvas {
+	
+	public static final int LEFT_MOUSE_BUTTON = 1;
+	public static final int MIDDLE_MOUSE_BUTTON = 2;
+	public static final int RIGHT_MOUSE_BUTTON = 3;
 	
 	private MyInputListener mil = new MyInputListener();
 	
@@ -26,6 +35,14 @@ public class InputCanvas extends CoordinateCanvas {
 		
 		super.draw();
 		drawMouseCoordinates( new Color(60,60,60) );
+		drawKeysPressed(  );
+		
+	}
+	private void drawKeysPressed(){
+		
+		String text = "keys pressed: " + String.join( ", " , getKeysHeld() );
+		g.setFont( new Font("Arial",Font.BOLD,16) );
+		drawString( text , Color.white , v(0,0) , SwingConstants.CENTER , SwingConstants.CENTER , 0 );
 		
 	}
 	
@@ -35,7 +52,7 @@ public class InputCanvas extends CoordinateCanvas {
 	public void movedMouse( Vector2 p ){}
 	public void draggedMouse( Vector2 currentPoint , Vector2 pressedPoint ){
 		
-		if( isPressed(2) )//middle mouse click&drag
+		if( isMousePressed(MIDDLE_MOUSE_BUTTON) )//middle mouse click&drag
 		{
 			Point currentPixelPoint = getPixel( currentPoint );
 			movePointToPixel( pressedPoint , currentPixelPoint );
@@ -47,11 +64,20 @@ public class InputCanvas extends CoordinateCanvas {
 		
 	}
 	public void pressedMouse( Vector2 p , int mouseBtn ){}
-	public void releasedMouse( Vector2 p , int mouseBtn ){}
-	
 	public void pressedLeftMouseBtn( Vector2 p ){}
 	public void pressedMiddleMouseBtn( Vector2 p ){}
 	public void pressedRightMouseBtn( Vector2 p ){}
+	
+	
+	public void releasedMouse( Vector2 p , int mouseBtn ){}
+	public void releasedLeftMouseBtn( Vector2 p ){}
+	public void releasedMiddleMouseBtn( Vector2 p ){}
+	public void releasedRightMouseBtn( Vector2 p ){}
+	
+	
+	
+	
+	
 	
 	public void movedMouseWheel( Vector2 p , int wheelRotation ){
 		
@@ -82,7 +108,7 @@ public class InputCanvas extends CoordinateCanvas {
 		return mil.getMouseLocation();
 		
 	}
-	public boolean isPressed( int mouseBtn ){
+	public boolean isMousePressed( int mouseBtn ){
 		
 		return mil.isPressed( mouseBtn );
 		
@@ -94,7 +120,16 @@ public class InputCanvas extends CoordinateCanvas {
 	public void pressedKey( String text ){}
 	public void releasedKey( String text ){}
 	
-	
+	public boolean isKeyHeld( String keyText ){
+		
+		return mil.isPressed( keyText );
+		
+	}
+	public HashSet<String> getKeysHeld(){
+		
+		return mil.keysHeld;
+		
+	}
 	
 	
 	public void drawMouseCoordinates( Color color ){
@@ -124,6 +159,7 @@ public class InputCanvas extends CoordinateCanvas {
 		private Vector2 pressedLocation = null;
 		private Vector2 mouseLocation = null;
 		
+		private HashSet<String> keysHeld = new HashSet<String>();
 		
 		
 		public Vector2 getMouseLocation(){
@@ -158,9 +194,9 @@ public class InputCanvas extends CoordinateCanvas {
 			
 			
 			pressedMouse( point , mouseBtn );
-			if     ( mouseBtn == 1 )	pressedLeftMouseBtn( point );
-			else if( mouseBtn == 2 )	pressedMiddleMouseBtn( point );
-			else if( mouseBtn == 3 )	pressedRightMouseBtn( point );
+			if     ( mouseBtn == LEFT_MOUSE_BUTTON   )	pressedLeftMouseBtn( point );
+			else if( mouseBtn == MIDDLE_MOUSE_BUTTON )	pressedMiddleMouseBtn( point );
+			else if( mouseBtn == RIGHT_MOUSE_BUTTON  )	pressedRightMouseBtn( point );
 			
 			
 			
@@ -177,6 +213,9 @@ public class InputCanvas extends CoordinateCanvas {
 			pressed[ mouseBtn-1 ] = false;
 			
 			releasedMouse( point , mouseBtn );
+			if     ( mouseBtn == LEFT_MOUSE_BUTTON   )	releasedLeftMouseBtn( point );
+			else if( mouseBtn == MIDDLE_MOUSE_BUTTON )	releasedMiddleMouseBtn( point );
+			else if( mouseBtn == RIGHT_MOUSE_BUTTON  )	releasedRightMouseBtn( point );
 			
 		}
 		
@@ -186,22 +225,12 @@ public class InputCanvas extends CoordinateCanvas {
 		
 		public void mouseDragged( MouseEvent e ) {
 			
-			
 			Point currentPixelPoint = e.getPoint();
 			Vector2 currentPoint = InputCanvas.this.getPoint( currentPixelPoint );
 			
-			
 			this.mouseLocation = currentPoint;
 			
-			
-			
 			draggedMouse( currentPoint , pressedLocation );
-			
-			
-			
-			
-			
-			
 			
 		}
 		public void mouseMoved( MouseEvent e ){
@@ -241,19 +270,27 @@ public class InputCanvas extends CoordinateCanvas {
 		public void keyPressed( KeyEvent e ){
 			
 			String keyText = KeyEvent.getKeyText( e.getKeyCode() );
+			this.keysHeld.add( keyText );
+			
 			pressedKey( keyText );
 			
 		}
 		public void keyReleased( KeyEvent e ){
 			
 			String keyText = KeyEvent.getKeyText( e.getKeyCode() );
+			this.keysHeld.remove( keyText );
+			
 			releasedKey( keyText );
 			
 		}
 		
-		
 		public void keyTyped( KeyEvent e ){}
 		
+		public boolean isPressed( String keyText ){
+			
+			return this.keysHeld.contains( keyText );
+			
+		}
 		
 		
 		

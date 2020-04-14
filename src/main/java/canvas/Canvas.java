@@ -90,6 +90,18 @@ public class Canvas {
 	}
 	
 	
+	public static void demo( Canvas canvas ){
+		
+		JFrame frame = new JFrame();
+		frame.setSize( 816,839 );
+		frame.setLocationRelativeTo( null );
+		frame.setDefaultCloseOperation( JFrame.EXIT_ON_CLOSE );
+		frame.setVisible( true );
+		
+		canvas.addToContainer( frame );
+		canvas.redraw();
+		
+	}
 	
 	
 	
