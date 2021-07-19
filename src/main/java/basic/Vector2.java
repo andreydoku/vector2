@@ -1,5 +1,6 @@
 package basic;
 
+import java.awt.*;
 import java.text.DecimalFormat;
 
 public class Vector2 {
@@ -12,15 +13,10 @@ public class Vector2 {
 	public static final float TWO_PI = (float) Math.PI * 2;
 	
 	public static Vector2 ZERO = v( 0,0 );
-	
-	
-	
+	public static Vector2 ORIGIN = v( 0,0 );
 	
 	public float x;
 	public float y;
-	
-	
-	
 	
 	private Vector2(){
 		this.x=0;
@@ -96,7 +92,7 @@ public class Vector2 {
 	public float angle(){
 		
 		float angle = (float) Math.atan2( y,x );
-		return wrapTo2Pi( angle );//[ 0 , TWO_PI ]
+		return wrapToZeroTo2Pi( angle );//[ 0 , TWO_PI ]
 	
 	}
 	public float degrees(){
@@ -149,6 +145,31 @@ public class Vector2 {
 		
 	}
 	
+	public Vector2 addAngle( float deltaAngle ){
+		
+		float length = this.length();
+		float angle = this.angle();
+		
+		return fromPolar( length , angle+deltaAngle );
+		
+	}
+	public Vector2 rotate( float deltaAngle ){
+		
+		return addAngle( deltaAngle );
+		
+	}
+	
+	public Vector2 addDegrees( float deltaDegrees ){
+		
+		return addAngle( toRadians( deltaDegrees ) );
+		
+	}
+	public Vector2 rotateDegrees( float deltaDegrees ){
+		
+		return rotate( toRadians( deltaDegrees ) );
+		
+	}
+	
 	public Vector2 vectorTo( Vector2 p2 ){
 	
 		return p2.sub( this );
@@ -187,11 +208,23 @@ public class Vector2 {
 		
 	}
 	
-	
+	public Point toPoint(){
+		
+		int intX = (int)Math.rint( this.x );
+		int intY = (int)Math.rint( this.y );
+		
+		return new Point( intX , intY );
+		
+	}
 	
 	@Override
 	public String toString() {
 		return x + " , " + y;
+	}
+	public String toPolarString(){
+		
+		return new DecimalFormat( "0.0" ).format( length() ) + "," + getDegreesString2( angle() );
+		
 	}
 	
 	
@@ -219,7 +252,7 @@ public class Vector2 {
 	}
 	
 	//give angle in the range [ 0 , TWO_PI ]
-	public static float wrapTo2Pi( float angle ){
+	public static float wrapToZeroTo2Pi( float angle ){
 		
 		float THRESHOLD = 0.0001f;
 		if( angle >= -THRESHOLD && angle <= THRESHOLD )
