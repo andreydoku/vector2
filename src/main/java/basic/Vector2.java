@@ -45,6 +45,16 @@ public class Vector2 {
 		return this.add( fromPolar( r,angle ) );
 		
 	}
+	public Vector2 addX( double x ){
+		
+		return v( this.x + x , this.y );
+		
+	}
+	public Vector2 addY( double y ){
+		
+		return v( this.x , this.y + y );
+		
+	}
 	
 	public Vector2 sub( double x , double y ){
 		
@@ -282,9 +292,15 @@ public class Vector2 {
 		
 	}
 	
-	public static String getDegreesString( double angle ){
+	public static String getDegreesStringFromRadians( double angle ){
 		
 		double degrees = toDegrees( angle );
+		char degreeSymbol = 176;
+		return new DecimalFormat( "0" ).format( degrees ) + degreeSymbol;
+		
+	}
+	public static String getDegreesStringFromDegrees( double degrees ){
+		
 		char degreeSymbol = 176;
 		return new DecimalFormat( "0" ).format( degrees ) + degreeSymbol;
 		
