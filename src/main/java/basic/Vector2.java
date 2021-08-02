@@ -1,7 +1,9 @@
 package basic;
 
-import java.awt.*;
+import java.awt.Point;
 import java.text.DecimalFormat;
+import java.util.ArrayList;
+import java.util.List;
 
 public class Vector2 {
 	
@@ -389,7 +391,20 @@ public class Vector2 {
 	}
 	
 	
+	public static List<Vector2> getRegularPolygonVertices( Vector2 center , double r , int n ){
+		
+		List<Vector2> vertices = new ArrayList<>();
+		
+		double deltaAngle = TWO_PI/n;
+		for( int i=0; i<n; i++ )
+		{
+			Vector2 vertex = center.addPolar( r , i * deltaAngle );
+			vertices.add( vertex );
+		}
+		
+		return vertices;
 	
+	}
 	
 	
 	
