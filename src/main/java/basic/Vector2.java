@@ -233,7 +233,25 @@ public class Vector2 {
 	
 	@Override
 	public String toString() {
-		return "< " + x + " , " + y + " >";
+	
+//		return "< " + x + " , " + y + " >";
+		return "< " + formatToThreeDecimals(x) + " , " + formatToThreeDecimals(y) + " >";
+		
+	}
+	public static String formatToThreeDecimals( double value ){
+		
+		if( value % 1 == 0 )
+		{
+			return new DecimalFormat( "#,###,##0" ).format( value );
+		}
+		
+		return new DecimalFormat( "#,###,##0.###" ).format( value );
+		
+	}
+	public static String formatToZeroDecimals( double value ){
+		
+		return new DecimalFormat( "#,###,##0" ).format( value );
+		
 	}
 	public String toPolarString(){
 		
