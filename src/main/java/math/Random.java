@@ -36,6 +36,12 @@ public class Random {
 		return fromPolar( r , randomAngle() );
 		
 	}
-
+	
+	public static boolean randomChance( double chance ){
+		
+		double random = new java.util.Random().nextDouble();
+		return ( random < chance );
+		
+	}
 
 }
