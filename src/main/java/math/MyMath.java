@@ -63,4 +63,9 @@ public class MyMath {
 		return sum(values) / values.length;
 	}
 	
+	public static double map( double in , double minIn , double maxIn , double minOut , double maxOut ){
+		
+		return (in - minIn) * (maxOut - minOut) / (maxIn - minIn) + minOut;
+		
+	}
 }
