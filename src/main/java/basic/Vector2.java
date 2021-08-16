@@ -146,6 +146,13 @@ public class Vector2 {
 		
 	}
 	
+	public Vector2 tangent(){
+		
+		return v( -y , x );
+		
+	}
+	
+	
 	public Vector2 setLength( double length ){
 		
 		double angle = this.angle();
