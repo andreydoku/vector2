@@ -1,8 +1,6 @@
-package math;
+package andrey.vector2;
 
-import basic.Vector2;
 
-import static basic.Vector2.fromPolar;
 import static java.lang.Math.PI;
 
 public class Random {
@@ -33,7 +31,7 @@ public class Random {
 	}
 	public static Vector2 randomAngleVector( double r ){
 		
-		return fromPolar( r , randomAngle() );
+		return Vector2.fromPolar( r , randomAngle() );
 		
 	}
 	

@@ -1,7 +1,6 @@
-package math;
+package andrey.vector2;
 
 import java.util.List;
-import java.util.stream.DoubleStream;
 
 import static java.lang.Math.PI;
 import static java.lang.Math.sqrt;

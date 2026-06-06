@@ -1,4 +1,4 @@
-package basic;
+package andrey.vector2;
 
 import java.awt.Point;
 import java.text.DecimalFormat;
@@ -199,6 +199,11 @@ public class Vector2 {
 	public double distanceTo( Vector2 p2 ){
 		
 		return vectorTo( p2 ).length();
+		
+	}
+	public double distanceSquaredTo( Vector2 p2 ){
+		
+		return vectorTo( p2 ).lengthSquared();
 		
 	}
 	public double angleTo( Vector2 p2 ){
